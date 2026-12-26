@@ -4,6 +4,15 @@ An add-on for Realfin, the Jellyfin client for Android TV. It brings [MDBList](h
 
 By DanaramaPyjama. Not made by MDBList.
 
+![The panel for a show: its scores, when you last watched it, a comment, and buttons to comment, rate, see episode scores and add to a list](images/panel.jpg)
+*Scores, comments and when you last watched it*
+
+![A grid of coloured squares, one for each episode, brighter for higher scores](images/episode-scores.jpg)
+*Every episode's score at a glance*
+
+![The same panel opened from the player, with the episode's scores above the show's](images/player.jpg)
+*Opened while you're watching, with scores for the episode and the show*
+
 ## What it does
 
 - **Every score** MDBList has for a title, side by side.
@@ -12,7 +21,7 @@ By DanaramaPyjama. Not made by MDBList.
 - **Episode scores**, as a colour-coded grid of the whole show.
 - **Add to list**, for your own MDBList lists.
 - **When you last watched it.**
-- **Actors:** a photo, biography, what else they're in with your watchlist first, and a button to add them to your MDBList favourites.
+- **Actors:** a photo, biography and what else they're in, from your Jellyfin server, with your favourites first. You can also add them to your MDBList favourites.
 
 ## Setting it up
 
