@@ -1,0 +1,10 @@
+<fonts>
+  <font name="heading" size="31" weight="bold"/>
+  <font name="body" size="28" weight="regular"/>
+  <font name="card" size="25" weight="bold"/>
+  <font name="small" size="23" weight="regular"/>
+  <font name="tiny" size="20" weight="regular"/>
+  <font name="score" size="27" weight="regular"/>
+  <font name="headline" size="40" weight="bold"/>
+  <font name="mini" size="16" weight="regular"/>
+</fonts>

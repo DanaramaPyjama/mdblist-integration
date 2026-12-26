@@ -1,0 +1,21 @@
+<addon id="mdblist" name="MDBList Integration" version="3.6" author="DanaramaPyjama" api="1">
+  <summary>MDBList for any title: comments, ratings, every score, episode score grids, your lists, favourite actors, and when you last watched it.</summary>
+  <page title="MDBList Integration">
+    <row list="comments" title="Comments" style="landscape"/>
+  </page>
+  <setting id="key" type="password" label="MDBList API key" default=""/>
+  <setting id="sort" type="choice" label="Show first" default="popular">
+    <option value="popular" label="Most popular"/>
+    <option value="newest" label="Newest"/>
+  </setting>
+  <setting id="spoilers" type="bool" label="Always show spoilers" default="false"/>
+  <permissions>
+    <web>api.mdblist.com</web>
+    <web>mdblist.com</web>
+    <web>*.mdblist.com</web>
+    <web>*.gravatar.com</web>
+    <web>www.wikidata.org</web>
+    <library/>
+    <watching/>
+  </permissions>
+</addon>

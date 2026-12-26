@@ -1,0 +1,21 @@
+<includes>
+  <variable name="CommentField">
+    <value condition="!String.IsEmpty(Addon.Info(typed))">$INFO[Addon.Info(typed)]</value>
+    <value>Comment</value>
+  </variable>
+  <variable name="CellColour">
+    <value condition="String.IsEqual(ListItem.Badge,gap)">none</value>
+    <value condition="String.IsEqual(ListItem.Badge,b1)">b1</value>
+    <value condition="String.IsEqual(ListItem.Badge,b2)">b2</value>
+    <value condition="String.IsEqual(ListItem.Badge,b3)">b3</value>
+    <value condition="String.IsEqual(ListItem.Badge,b4)">b4</value>
+    <value condition="String.IsEqual(ListItem.Badge,b5)">b5</value>
+    <value condition="String.IsEqual(ListItem.Badge,b6)">b6</value>
+    <value condition="String.IsEqual(ListItem.Badge,b7)">b7</value>
+    <value>fill</value>
+  </variable>
+  <variable name="HeartIcon">
+    <value condition="!String.IsEmpty(Addon.Info(actorloved))">heartfilled</value>
+    <value>heart</value>
+  </variable>
+</includes>

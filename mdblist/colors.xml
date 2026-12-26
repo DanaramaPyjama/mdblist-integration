@@ -1,0 +1,21 @@
+<colors>
+  <color name="edge">2EFFFFFF</color>
+  <color name="fill">26FFFFFF</color>
+  <color name="focus">FFFFFFFF</color>
+  <color name="glass">66202127</color>
+  <color name="grey">B8FFFFFF</color>
+  <color name="onfocus">FF000000</color>
+  <color name="panel">BF202127</color>
+  <color name="shade">40000000</color>
+  <color name="text">FFFFFFFF</color>
+  <color name="none">00000000</color>
+  <color name="b1">FF9BE870</color>
+  <color name="b2">FF5CCB5F</color>
+  <color name="b3">FF37A650</color>
+  <color name="b4">FF27864A</color>
+  <color name="b5">FF1B6847</color>
+  <color name="b6">FF134D42</color>
+  <color name="b7">FF0C3539</color>
+  <color name="here">FFFFFFFF</color>
+  <color name="gridshade">E6000000</color>
+</colors>

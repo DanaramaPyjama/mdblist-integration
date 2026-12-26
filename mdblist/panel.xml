@@ -1,0 +1,1256 @@
+<window name="panel">
+  <defaultcontrol>672</defaultcontrol>
+  <onload>ClearProperty(rate)</onload>
+  <onload>ClearProperty(read)</onload>
+
+  <background>
+    <control type="image">
+      <texture>$INFO[Addon.Info(art)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>200</fadetime>
+      <visible>!String.IsEmpty(Addon.Info(art)) + String.IsEmpty(Addon.Info(video))</visible>
+    </control>
+    <control type="image"><color>shade</color></control>
+  </background>
+
+  <controls>
+    <control type="group">
+      <left>340</left>
+      <top>110</top>
+      <width>1240</width>
+      <height>860</height>
+      <onback>Back</onback>
+      <!-- Glass over Realfin's pages. It can't blur a video, so there it's a solid colour instead. -->
+      <control type="glass">
+        <width>1240</width>
+        <height>860</height>
+        <radius>20</radius>
+        <color>glass</color>
+        <visible>String.IsEmpty(Addon.Info(video))</visible>
+      </control>
+      <control type="image">
+        <width>1240</width>
+        <height>860</height>
+        <radius>20</radius>
+        <color>panel</color>
+        <visible>!String.IsEmpty(Addon.Info(video))</visible>
+      </control>
+      <control type="image">
+        <width>1240</width>
+        <height>860</height>
+        <radius>20</radius>
+        <border size="1.5">edge</border>
+      </control>
+      <control type="label">
+        <left>120</left>
+        <top>24</top>
+        <width>1000</width>
+        <height>52</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>headline</font>
+        <label>$INFO[Addon.Info(title)]</label>
+      </control>
+      <control type="label">
+        <left>36</left>
+        <top>78</top>
+        <width>1168</width>
+        <height>34</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Addon.Info(status)]$INFO[Addon.Info(seenhere),  ·  ]</label>
+      </control>
+      <!-- Every score MDBList has, in columns. An episode gets its own row, above its show's. -->
+      <control type="grouplist">
+        <left>0</left>
+        <top>126</top>
+        <width>1240</width>
+        <height>128</height>
+        <orientation>vertical</orientation>
+        <aligny>center</aligny>
+        <control type="group">
+          <width>1240</width>
+          <height>84</height>
+          <control type="grouplist">
+            <centerleft>50%</centerleft>
+            <width>auto</width>
+            <height>84</height>
+            <orientation>horizontal</orientation>
+            <control type="group">
+              <width>110</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(episode))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>104</width>
+                <height>40</height>
+                <align>left</align>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <label>Episode</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col1))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo1)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo1file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name1)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top1)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col2))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo2)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo2file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name2)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top2)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col3))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo3)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo3file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name3)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top3)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col4))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo4)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo4file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name4)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top4)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col5))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo5)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo5file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name5)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top5)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col6))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo6)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo6file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name6)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top6)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col7))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo7)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo7file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name7)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top7)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col8))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo8)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo8file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name8)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top8)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col9))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo9)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo9file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name9)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top9)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col10))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo10)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo10file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name10)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top10)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col11))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo11)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo11file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name11)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top11)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col12))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo12)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo12file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name12)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top12)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>84</height>
+              <visible>!String.IsEmpty(Addon.Info(col13))</visible>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo13)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="image">
+                <left>8</left>
+                <top>2</top>
+                <width>70</width>
+                <height>34</height>
+                <texture>$INFO[Addon.Info(logo13file)]</texture>
+                <aspectratio>keep</aspectratio>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>2</top>
+                <width>86</width>
+                <height>34</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>tiny</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[Addon.Info(name13)]</label>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>44</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(top13)]</label>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control type="group">
+          <width>1240</width>
+          <height>40</height>
+          <visible>!String.IsEmpty(Addon.Info(episode))</visible>
+          <control type="grouplist">
+            <centerleft>50%</centerleft>
+            <width>auto</width>
+            <height>40</height>
+            <orientation>horizontal</orientation>
+            <control type="group">
+              <width>110</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(episode))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>104</width>
+                <height>40</height>
+                <align>left</align>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <label>Show</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col1))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low1)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col2))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low2)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col3))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low3)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col4))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low4)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col5))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low5)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col6))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low6)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col7))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low7)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col8))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low8)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col9))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low9)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col10))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low10)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col11))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low11)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col12))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low12)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>86</width>
+              <height>40</height>
+              <visible>!String.IsEmpty(Addon.Info(col13))</visible>
+              <control type="label">
+                <left>0</left>
+                <top>0</top>
+                <width>86</width>
+                <height>40</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>score</font>
+                <label>$INFO[Addon.Info(low13)]</label>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control type="image">
+        <left>36</left>
+        <top>268</top>
+        <width>1168</width>
+        <height>2</height>
+        <color>edge</color>
+      </control>
+      <control type="list" id="670">
+        <left>36</left>
+        <top>286</top>
+        <width>1168</width>
+        <height>464</height>
+        <orientation>vertical</orientation>
+        <content>Addon(comments)</content>
+        <itemgap>4</itemgap>
+        <scrolltime>180</scrolltime>
+        <onup>noop</onup>
+        <ondown condition="!String.IsEmpty(Addon.Info(typed))">SetFocus(645)</ondown>
+        <ondown condition="String.IsEmpty(Addon.Info(typed))">SetFocus(672)</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>RunScript(pick)</onclick>
+        <onclick>SetProperty(read,on)</onclick>
+        <onclick>SetFocus(690)</onclick>
+        <visible>String.IsEmpty(Window.Property(read))</visible>
+        <itemlayout height="113">
+          <control type="image">
+            <width>1168</width>
+            <height>113</height>
+            <radius>10</radius>
+            <color>fill</color>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+          <!-- Their picture, or their first letter if there isn't one. -->
+          <control type="image">
+            <left>20</left>
+            <top>14</top>
+            <width>58</width>
+            <height>58</height>
+            <radius>29</radius>
+            <color>fill</color>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <top>14</top>
+            <width>58</width>
+            <height>58</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>card</font>
+            <label>$INFO[ListItem.Meta]</label>
+          </control>
+          <control type="image">
+            <left>20</left>
+            <top>14</top>
+            <width>58</width>
+            <height>58</height>
+            <radius>29</radius>
+            <texture>$INFO[ListItem.Art(thumb)]</texture>
+            <aspectratio>scale</aspectratio>
+            <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+          </control>
+          <control type="label">
+            <left>98</left>
+            <top>8</top>
+            <width>620</width>
+            <height>34</height>
+            <align>left</align>
+            <aligny>center</aligny>
+            <font>card</font>
+            <label>$INFO[ListItem.Title]</label>
+          </control>
+          <control type="label">
+            <left>720</left>
+            <top>8</top>
+            <width>428</width>
+            <height>34</height>
+            <align>right</align>
+            <aligny>center</aligny>
+            <font>small</font>
+            <textcolor>grey</textcolor>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+          <control type="textbox">
+            <left>98</left>
+            <top>42</top>
+            <width>1050</width>
+            <font>small</font>
+            <linespacing>2</linespacing>
+            <textcolor>text</textcolor>
+            <maxlines>2</maxlines>
+            <label>$INFO[ListItem.Plot]</label>
+          </control>
+        </itemlayout>
+      </control>
+      <control type="label">
+        <left>36</left>
+        <top>480</top>
+        <width>1168</width>
+        <height>40</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>body</font>
+        <textcolor>grey</textcolor>
+        <label>No comments yet</label>
+        <visible>Integer.IsEqual(Container(670).NumItems,0) + !String.IsEmpty(Addon.Info(nocomments))</visible>
+      </control>
+      <control type="group">
+        <width>1240</width>
+        <height>860</height>
+        <visible>!String.IsEmpty(Window.Property(read))</visible>
+        <onback>ClearProperty(read)</onback>
+        <onback>SetFocus(670)</onback>
+        <control type="image">
+          <left>56</left>
+          <top>284</top>
+          <width>50</width>
+          <height>50</height>
+          <radius>25</radius>
+          <color>fill</color>
+        </control>
+        <control type="label">
+          <left>56</left>
+          <top>284</top>
+          <width>50</width>
+          <height>50</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>card</font>
+          <label>$INFO[Addon.Info(readletter)]</label>
+        </control>
+        <control type="image">
+          <left>56</left>
+          <top>284</top>
+          <width>50</width>
+          <height>50</height>
+          <radius>25</radius>
+          <texture>$INFO[Addon.Info(readface)]</texture>
+          <aspectratio>scale</aspectratio>
+          <visible>!String.IsEmpty(Addon.Info(readface))</visible>
+        </control>
+        <control type="label">
+          <left>122</left>
+          <top>290</top>
+          <width>630</width>
+          <height>40</height>
+          <align>left</align>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$INFO[Addon.Info(readname)]</label>
+        </control>
+        <control type="label">
+          <left>756</left>
+          <top>290</top>
+          <width>428</width>
+          <height>40</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[Addon.Info(readinfo)]</label>
+        </control>
+        <control type="textbox">
+          <left>56</left>
+          <top>344</top>
+          <width>1128</width>
+          <height>400</height>
+          <font>body</font>
+          <textcolor>text</textcolor>
+          <maxlines>11</maxlines>
+          <label>$INFO[Addon.Info(readtext)]</label>
+        </control>
+        <control type="button" id="690">
+          <centerleft>50%</centerleft>
+          <top>774</top>
+          <width>200</width>
+          <height>60</height>
+          <radius>30</radius>
+          <align>center</align>
+          <font>body</font>
+          <color>fill</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <label>Back</label>
+          <onclick>ClearProperty(read)</onclick>
+          <onclick>SetFocus(670)</onclick>
+          <onup>noop</onup>
+          <ondown>noop</ondown>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+        </control>
+      </control>
+      <control type="group">
+        <top>774</top>
+        <width>1240</width>
+        <height>60</height>
+        <visible>String.IsEmpty(Window.Property(rate)) + String.IsEmpty(Window.Property(read))</visible>
+        <control type="grouplist" id="640">
+          <centerleft>50%</centerleft>
+          <width>auto</width>
+          <height>60</height>
+          <orientation>horizontal</orientation>
+          <itemgap>16</itemgap>
+          <onup condition="Integer.IsGreater(Container(670).NumItems,0)">SetFocus(670)</onup>
+          <onup condition="!Integer.IsGreater(Container(670).NumItems,0)">noop</onup>
+          <ondown>noop</ondown>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <control type="button" id="672">
+            <width>auto</width>
+            <height>60</height>
+            <radius>30</radius>
+            <textoffsetx>30</textoffsetx>
+            <font>body</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>$VAR[CommentField]</label>
+            <onclick>RunScript(write)</onclick>
+          </control>
+          <control type="button" id="645">
+            <width>auto</width>
+            <height>60</height>
+            <radius>30</radius>
+            <textoffsetx>30</textoffsetx>
+            <font>body</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>Post</label>
+            <visible>!String.IsEmpty(Addon.Info(typed))</visible>
+            <onclick>RunScript(post)</onclick>
+            <onclick>SetFocus(672)</onclick>
+          </control>
+          <control type="button" id="646">
+            <width>auto</width>
+            <height>60</height>
+            <radius>30</radius>
+            <textoffsetx>30</textoffsetx>
+            <font>body</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>Post as a spoiler</label>
+            <visible>!String.IsEmpty(Addon.Info(typed))</visible>
+            <onclick>RunScript(post,spoiler)</onclick>
+            <onclick>SetFocus(672)</onclick>
+          </control>
+          <control type="button" id="647">
+            <width>auto</width>
+            <height>60</height>
+            <radius>30</radius>
+            <textoffsetx>30</textoffsetx>
+            <icon size="24" gap="12">star</icon>
+            <font>body</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>Rate episode</label>
+            <visible>String.IsEmpty(Addon.Info(typed)) + !String.IsEmpty(Addon.Info(episode))</visible>
+            <onclick>RunScript(rate,episode)</onclick>
+            <onclick>SetProperty(rate,on)</onclick>
+            <onclick>SetFocus(701)</onclick>
+          </control>
+          <control type="button" id="648">
+            <width>auto</width>
+            <height>60</height>
+            <radius>30</radius>
+            <textoffsetx>30</textoffsetx>
+            <icon size="24" gap="12">star</icon>
+            <font>body</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>$INFO[Addon.Info(ratebutton)]</label>
+            <visible>String.IsEmpty(Addon.Info(typed)) + !String.IsEmpty(Addon.Info(ratebutton))</visible>
+            <onclick>RunScript(rate,show)</onclick>
+            <onclick>SetProperty(rate,on)</onclick>
+            <onclick>SetFocus(701)</onclick>
+          </control>
+          <control type="button" id="649">
+            <width>auto</width>
+            <height>60</height>
+            <radius>30</radius>
+            <textoffsetx>30</textoffsetx>
+            <font>body</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>Scores</label>
+            <visible>String.IsEmpty(Addon.Info(typed)) + !String.IsEmpty(Addon.Info(isshow))</visible>
+            <onclick>RunScript(grid)</onclick>
+          </control>
+          <control type="button" id="650">
+            <width>auto</width>
+            <height>60</height>
+            <radius>30</radius>
+            <textoffsetx>30</textoffsetx>
+            <font>body</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>Add to list</label>
+            <visible>String.IsEmpty(Addon.Info(typed)) + !String.IsEmpty(Addon.Info(ratebutton))</visible>
+            <onclick>RunScript(lists)</onclick>
+          </control>
+        </control>
+      </control>
+      <control type="group">
+        <top>774</top>
+        <width>1240</width>
+        <height>60</height>
+        <visible>!String.IsEmpty(Window.Property(rate))</visible>
+        <onback>ClearProperty(rate)</onback>
+        <onback>SetFocus(640)</onback>
+        <control type="button" id="701">
+          <left>344</left>
+          <width>552</width>
+          <height>60</height>
+          <color>none</color>
+          <focuscolor>none</focuscolor>
+          <onclick>RunScript(rateset)</onclick>
+          <onclick>ClearProperty(rate)</onclick>
+          <onclick>SetFocus(640)</onclick>
+          <onup>noop</onup>
+          <ondown>noop</ondown>
+          <onleft>RunScript(ratestep,down)</onleft>
+          <onright>RunScript(ratestep,up)</onright>
+        </control>
+        <control type="label">
+          <left>36</left>
+          <top>0</top>
+          <width>284</width>
+          <height>60</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[Addon.Info(ratelabel)]</label>
+        </control>
+        <control type="image">
+          <left>344</left>
+          <top>6</top>
+          <width>552</width>
+          <height>48</height>
+          <texture>$INFO[Addon.Info(stars)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="image">
+          <left>344</left>
+          <top>6</top>
+          <width>552</width>
+          <height>48</height>
+          <texture>$INFO[Addon.Info(starsfile)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <left>912</left>
+          <top>0</top>
+          <width>70</width>
+          <height>60</height>
+          <align>left</align>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$INFO[Addon.Info(ratevalue)]</label>
+        </control>
+        <control type="label">
+          <left>990</left>
+          <top>0</top>
+          <width>214</width>
+          <height>60</height>
+          <align>left</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[Addon.Info(ratehint)]</label>
+        </control>
+      </control>
+    </control>
+  </controls>
+</window>
