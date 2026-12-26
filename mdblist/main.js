@@ -1,8 +1,8 @@
-// MDBList Integration 3.5
+// MDBList Integration 3.7
 // Any skin can open the panel for a title:
 //   from a page or the player: RunScript(mdblist.title,$INFO[Page.Id])
 //   from a cast row:          RunScript(mdblist.person,$INFO[ListItem.Title]), for someone in what's playing
-//   from the hold-OK menu:     RunScript(mdblist.menu,$INFO[Page.Id]) and then Back, as the menu has to close first
+//   from an older skin's hold-OK menu: RunScript(mdblist.menu,$INFO[Page.Id]) and then Back. Not needed now, as the add-on has its own button there
 const API = "https://api.mdblist.com";
 const GUID = /^[0-9a-f]{32}$|^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const shown = {};                     // spoilers opened with OK
@@ -345,6 +345,13 @@ app.on("menu", (value) => {                      // the same, once the hold-OK m
   const id = guid(value) || nowId;
   openedAt = Date.now();
   setTimeout(() => { openedAt = Date.now(); inside = false; app.open("panel"); use(id); }, 400);
+});
+app.on("mdblist", (id, it) => {                  // our own buttons, in the hold-OK menu and Realfin's player. They work in any skin
+  const title = guid(id);
+  if (!title) return app.toast("MDBList only works for titles in your library");      // a video from the web
+  openedAt = Date.now(); inside = false;
+  app.open("panel");
+  use(title);
 });
 app.on("open", async () => {                     // from Settings: whatever is playing, or was last
   if (Date.now() - openedAt < 3000) return;

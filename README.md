@@ -39,16 +39,14 @@ Treat the key like a password. It stays in the add-on's settings on your TV, and
 
 ## Using it
 
-The add-on needs buttons to open it from, and those come from your skin. [Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) has them all built in:
-
 | From | How |
 | --- | --- |
-| Details | The MDBList button |
-| The player | The MDBList button above the progress bar. The video carries on behind it |
-| Any title | Hold OK, then choose MDBList |
-| The player's cast row | OK on an actor. This row also needs Skimpy Pyjamas Extras |
+| Any title | Hold OK, then choose **MDBList** |
+| The player | The MDBList button. The video carries on behind the panel |
 
-With another skin, open it from Settings > Add-ons. It shows whatever is playing, or was playing last.
+Both work with any skin, as soon as the add-on is on. You can move or hide the player's button in Settings > Player > Player Builder. A skin with its own player needs a button of its own.
+
+[Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) has one, and adds two more ways in: a button on Details, and OK on an actor in the player's cast row. The cast row also needs Skimpy Pyjamas Extras.
 
 Comments, ratings and list changes are only sent when you press the button for them.
 
@@ -56,13 +54,12 @@ Comments, ratings and list changes are only sent when you press the button for t
 
 # For skin makers
 
-The add-on does the work and has its own pages, so a skin only has to open them. You need three buttons at most, and the title's ID. [Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) is a working example of everything here.
+The add-on does the work and has its own pages, so a skin only has to open them. It puts its own button in the hold-OK menu, and in Realfin's built-in player. You only need to add one to Details, and to the player if your skin has its own. [Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) is a working example of everything here.
 
 | To | Use |
 | --- | --- |
 | Know that it's on | `!String.IsEmpty(Addon.Info(mdblist.ready))` |
 | Open the panel for a title | `RunScript(mdblist.title,$INFO[Page.Id])` |
-| Open it from the hold-OK menu | `RunScript(mdblist.menu,$INFO[Page.Id])`, then `Back` |
 | Open an actor | `RunScript(mdblist.person,$INFO[ListItem.Title])` |
 | Look up when it was last watched | `RunScript(mdblist.seen,$INFO[Page.Id])` |
 | Show the answer | `$INFO[Addon.Info(mdblist.seen)]` |
@@ -95,7 +92,7 @@ If `Page.Id` can still be empty at that point, run it from the first button's `<
 
 ## Realfin's player
 
-**The button.** In the `player` window, with your other buttons:
+**The button.** If your skin has its own `player` window, Realfin doesn't show the add-on's button there. Add one with your others:
 
 ```xml
 <control type="button" id="606">
@@ -120,16 +117,7 @@ The favourites button needs the actor's TMDb ID. If the server doesn't have it, 
 
 ## The hold-OK menu
 
-Use `mdblist.menu` here, not `mdblist.title`. It waits a moment for the menu to close, as a page can't open while the menu is up. In the `contextmenu` window:
-
-```xml
-<control type="button" id="20">
-  <label>MDBList</label>
-  <visible>!String.IsEmpty(Page.Id) + !String.IsEmpty(Addon.Info(mdblist.ready))</visible>
-  <onclick>RunScript(mdblist.menu,$INFO[Page.Id])</onclick>
-  <onclick>Back</onclick>
-</control>
-```
+There's nothing to add. The add-on's button is one of the choices in `menu.items`, for films, shows and episodes.
 
 ## Making the pages match your skin
 

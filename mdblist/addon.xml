@@ -1,8 +1,10 @@
-<addon id="mdblist" name="MDBList Integration" version="3.6" author="DanaramaPyjama" api="1">
+<addon id="mdblist" name="MDBList Integration" version="3.7" author="DanaramaPyjama" api="1">
   <summary>MDBList for any title: comments, ratings, every score, episode score grids, your lists, favourite actors, and when you last watched it.</summary>
   <page title="MDBList Integration">
     <row list="comments" title="Comments" style="landscape"/>
   </page>
+  <menu id="mdblist" label="MDBList" types="movie series episode"/>
+  <player id="mdblist" label="MDBList" icon="button-mdblist.png"/>
   <setting id="key" type="password" label="MDBList API key" default=""/>
   <setting id="sort" type="choice" label="Show first" default="popular">
     <option value="popular" label="Most popular"/>
