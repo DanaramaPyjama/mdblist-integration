@@ -52,21 +52,11 @@ Comments, ratings and list changes are only sent when you press the button for t
 
 ---
 
-# For skin makers
+# Buttons for your skin
 
-The add-on does the work and has its own pages, so a skin only has to open them. It puts its own button in the hold-OK menu, and in Realfin's built-in player. You only need to add one to Details, and to the player if your skin has its own. [Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) is a working example of everything here.
+The add-on puts its own button in the hold-OK menu, and in Realfin's built-in player. You only need to add one to Details, and to the player if your skin has its own. Both hide themselves when the add-on is off.
 
-| To | Use |
-| --- | --- |
-| Know that it's on | `!String.IsEmpty(Addon.Info(mdblist.ready))` |
-| Open the panel for a title | `RunScript(mdblist.title,$INFO[Page.Id])` |
-| Open an actor | `RunScript(mdblist.person,$INFO[ListItem.Title])` |
-| Look up when it was last watched | `RunScript(mdblist.seen,$INFO[Page.Id])` |
-| Show the answer | `$INFO[Addon.Info(mdblist.seen)]` |
-
-## Details
-
-**The button.** In the `details` window, next to Play:
+**Details.** In the `details` window, next to Play:
 
 ```xml
 <control type="button" id="309">
@@ -76,23 +66,7 @@ The add-on does the work and has its own pages, so a skin only has to open them.
 </control>
 ```
 
-**"You last watched this on 3 May 2026".** Ask when the page opens:
-
-```xml
-<onload>RunScript(mdblist.seen,$INFO[Page.Id])</onload>
-```
-
-Then add the answer to the details line. The dot only shows when there is one:
-
-```xml
-<label>$INFO[Page.Meta(•)]$INFO[Addon.Info(mdblist.seen), • ]</label>
-```
-
-If `Page.Id` can still be empty at that point, run it from the first button's `<onfocus>` too. Asking twice does no harm.
-
-## Realfin's player
-
-**The button.** If your skin has its own `player` window, Realfin doesn't show the add-on's button there. Add one with your others:
+**The player.** In the `player` window, with your other buttons:
 
 ```xml
 <control type="button" id="606">
@@ -100,28 +74,6 @@ If `Page.Id` can still be empty at that point, run it from the first button's `<
   <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
 </control>
 ```
-
-- `Player.IsLibraryItem` hides it for videos that add-ons play from the web, which MDBList knows nothing about.
-- The panel opens over the video, which keeps playing. Back returns to it.
-- If the ID is empty, the add-on uses whatever is playing.
-
-**Actors.** On a cast list in the player, send the name as the server writes it:
-
-```xml
-<onclick>RunScript(mdblist.person,$INFO[ListItem.Title])</onclick>
-```
-
-The add-on looks for them in the cast of what's playing, or else of the last title opened in the panel. So it suits the player, but isn't reliable from Details unless the panel was opened for that title first. For a ready-made cast list, see [Skimpy Pyjamas Extras](https://github.com/DanaramaPyjama/skimpy-pyjamas#skimpy-pyjamas-extras).
-
-The favourites button needs the actor's TMDb ID. If the server doesn't have it, the add-on looks it up on Wikidata, and leaves the button out when it can't be sure it's the right person.
-
-## The hold-OK menu
-
-There's nothing to add. The add-on's button is one of the choices in `menu.items`, for films, shows and episodes.
-
-## Making the pages match your skin
-
-A skin can replace any of the add-on's pages. [SKINS.md](mdblist/SKINS.md) lists the pages, and everything they can show.
 
 ---
 
