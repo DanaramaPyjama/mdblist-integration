@@ -1,4 +1,4 @@
-<addon id="mdblist" name="MDBList Integration" version="3.8" author="DanaramaPyjama" api="1">
+<addon id="mdblist" name="MDBList Integration" version="1.0.0" author="DanaramaPyjama" api="1">
   <summary>MDBList for any title: comments, ratings, every score, episode score grids, your lists, favourite actors, and when you last watched it.</summary>
   <page title="MDBList Integration">
     <row list="comments" title="Comments" style="landscape"/>
