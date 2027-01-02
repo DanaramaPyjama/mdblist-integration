@@ -89,4 +89,6 @@ The add-on puts its own button in the hold-OK menu, and in Realfin's built-in pl
 
 ## Credits
 
+Thanks to Doc, who makes Realfin, Viren, who makes [AIOStreams](https://github.com/Viren070/AIOStreams), and Din (Cedya), who makes [AIOMetadata](https://github.com/cedya77/aiometadata).
+
 Logos belong to their owners and are only used to show where each score comes from. Where the files came from is in [LOGOS.txt](mdblist-pyjama/LOGOS.txt).
