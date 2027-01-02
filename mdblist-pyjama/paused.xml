@@ -1,0 +1,237 @@
+<!-- Everything that's paused on MDBList. OK opens a menu, or selects once something is selected. The buttons on the right change what's selected. -->
+<window name="paused">
+  <defaultcontrol>900</defaultcontrol>
+
+  <background>
+    <control type="image"><color>page</color></control>
+  </background>
+
+  <controls>
+    <control type="label">
+      <left>80</left>
+      <top>48</top>
+      <width>900</width>
+      <height>56</height>
+      <aligny>center</aligny>
+      <font>headline</font>
+      <label>Paused on MDBList</label>
+    </control>
+    <control type="label">
+      <left>80</left>
+      <top>106</top>
+      <width>1760</width>
+      <height>36</height>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Addon.Info(pausedstatus)]</label>
+    </control>
+
+    <!-- Today's calls to MDBList, from all your apps. -->
+    <control type="label">
+      <right>80</right>
+      <top>58</top>
+      <width>850</width>
+      <height>36</height>
+      <align>right</align>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Addon.Info(usage)]</label>
+    </control>
+
+    <control type="list" id="900">
+      <left>80</left>
+      <top>176</top>
+      <width>1300</width>
+      <height>864</height>
+      <orientation>vertical</orientation>
+      <content>Addon(pausedlist)</content>
+      <itemgap>8</itemgap>
+      <scrolltime>180</scrolltime>
+      <onup>noop</onup>
+      <ondown>noop</ondown>
+      <onleft>noop</onleft>
+      <onright>SetFocus(910)</onright>
+      <itemlayout height="88">
+        <control type="image">
+          <width>1300</width>
+          <height>88</height>
+          <radius>18</radius>
+          <color>row</color>
+          <visible>!ListItem.HasFocus</visible>
+        </control>
+        <control type="image">
+          <width>1300</width>
+          <height>88</height>
+          <radius>18</radius>
+          <color>focus</color>
+          <visible>ListItem.HasFocus</visible>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>28</top>
+          <width>32</width>
+          <height>32</height>
+          <radius>16</radius>
+          <border size="2">grey</border>
+          <visible>!String.IsEqual(ListItem.Badge,on) + !ListItem.HasFocus</visible>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>28</top>
+          <width>32</width>
+          <height>32</height>
+          <radius>16</radius>
+          <border size="2">ongrey</border>
+          <visible>!String.IsEqual(ListItem.Badge,on) + ListItem.HasFocus</visible>
+        </control>
+        <control type="group">
+          <left>26</left>
+          <top>28</top>
+          <width>32</width>
+          <height>32</height>
+          <visible>String.IsEqual(ListItem.Badge,on)</visible>
+          <control type="image">
+            <width>32</width>
+            <height>32</height>
+            <radius>16</radius>
+            <color>done</color>
+          </control>
+          <control type="icon">
+            <left>6</left>
+            <top>6</top>
+            <width>20</width>
+            <height>20</height>
+            <icon size="20">check</icon>
+            <color>text</color>
+          </control>
+        </control>
+        <control type="label">
+          <left>84</left>
+          <top>10</top>
+          <width>680</width>
+          <height>38</height>
+          <align>left</align>
+          <aligny>center</aligny>
+          <font>body</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Title]</label>
+        </control>
+        <control type="label">
+          <left>84</left>
+          <top>48</top>
+          <width>680</width>
+          <height>30</height>
+          <align>left</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <focusedcolor>ongrey</focusedcolor>
+          <label>$INFO[ListItem.Label2]</label>
+        </control>
+        <control type="progress">
+          <left>800</left>
+          <top>41</top>
+          <width>220</width>
+          <height>6</height>
+          <radius>3</radius>
+          <color>done</color>
+          <trackcolor>track</trackcolor>
+          <info>ListItem.PercentPlayed</info>
+        </control>
+        <control type="label">
+          <left>1034</left>
+          <top>26</top>
+          <width>76</width>
+          <height>36</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <focusedcolor>ongrey</focusedcolor>
+          <label>$INFO[ListItem.Meta]</label>
+        </control>
+        <control type="label">
+          <left>1124</left>
+          <top>26</top>
+          <width>148</width>
+          <height>36</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <focusedcolor>ongrey</focusedcolor>
+          <label>$INFO[ListItem.Plot]</label>
+        </control>
+      </itemlayout>
+    </control>
+
+    <control type="grouplist" id="910">
+      <left>1440</left>
+      <top>176</top>
+      <width>400</width>
+      <height>400</height>
+      <orientation>vertical</orientation>
+      <itemgap>16</itemgap>
+      <onup>noop</onup>
+      <ondown>noop</ondown>
+      <onleft condition="!String.IsEmpty(Addon.Info(pausedcount))">SetFocus(900)</onleft>
+      <onleft condition="String.IsEmpty(Addon.Info(pausedcount))">noop</onleft>
+      <onright>noop</onright>
+      <control type="button" id="911">
+        <width>400</width>
+        <height>68</height>
+        <radius>34</radius>
+        <font>body</font>
+        <color>fill</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>$INFO[Addon.Info(pausedall)]</label>
+        <visible>!String.IsEmpty(Addon.Info(pausedcount))</visible>
+        <onclick>RunScript(pausedselect)</onclick>
+      </control>
+      <control type="button" id="912">
+        <width>400</width>
+        <height>68</height>
+        <radius>34</radius>
+        <font>body</font>
+        <color>fill</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>Mark as watched</label>
+        <visible>!String.IsEmpty(Addon.Info(pausedcount))</visible>
+        <onclick>RunScript(pausedwatched)</onclick>
+      </control>
+      <control type="button" id="913">
+        <width>400</width>
+        <height>68</height>
+        <radius>34</radius>
+        <font>body</font>
+        <color>fill</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>Remove progress</label>
+        <visible>!String.IsEmpty(Addon.Info(pausedcount))</visible>
+        <onclick>RunScript(pausedremove)</onclick>
+      </control>
+      <control type="button" id="914">
+        <width>400</width>
+        <height>68</height>
+        <radius>34</radius>
+        <font>body</font>
+        <color>fill</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>Refresh</label>
+        <onclick>RunScript(pausedagain)</onclick>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -1,11 +1,13 @@
-<addon id="mdblist-pyjama" name="MDBList Integration" version="1.0.1" author="DanaramaPyjama" api="1">
-  <summary>MDBList for any title: comments, ratings, every score, episode score grids, your lists, favourite actors, and when you last watched it.</summary>
+<addon id="mdblist-pyjama" name="MDBList Integration" version="1.1.1" author="DanaramaPyjama" api="1">
+  <summary>MDBList for any title: comments, ratings, every score, episode score grids, your lists, favourite actors, when you last watched it, and everything you've left paused.</summary>
   <page title="MDBList Integration">
     <row list="comments" title="Comments" style="landscape"/>
   </page>
   <menu id="mdblist" label="MDBList" types="movie series episode"/>
   <player id="mdblist" label="MDBList" icon="button-mdblist.png"/>
   <setting id="key" type="password" label="MDBList API key" description="It's in your account's preferences at mdblist.com." default=""/>
+  <setting id="testkey" type="action" label="Test your key and see your calls"/>
+  <setting id="pausedpage" type="action" label="Paused titles"/>
   <setting id="sort" type="choice" label="Show first" description="The order of the comments." default="popular">
     <option value="popular" label="Most popular"/>
     <option value="newest" label="Newest"/>
@@ -19,5 +21,6 @@
     <web>www.wikidata.org</web>
     <library/>
     <watching/>
+    <playback/>
   </permissions>
 </addon>

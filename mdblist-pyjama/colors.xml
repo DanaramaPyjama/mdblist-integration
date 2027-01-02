@@ -18,4 +18,9 @@
   <color name="b7">FF0C3539</color>
   <color name="here">FFFFFFFF</color>
   <color name="gridshade">E6000000</color>
+  <color name="page">FF121318</color>
+  <color name="row">14FFFFFF</color>
+  <color name="done">FFD0273B</color>
+  <color name="track">40808080</color>
+  <color name="ongrey">99000000</color>
 </colors>

@@ -21,13 +21,14 @@ By DanaramaPyjama. Not made by MDBList.
 - **Episode scores**, as a colour-coded grid of the whole show.
 - **Add to list**, for your own MDBList lists.
 - **When you last watched it.**
+- **Paused titles:** everything MDBList has you part-way through, to mark as watched or remove the progress from, one at a time or in bulk.
 - **Actors:** a photo, biography and what else they're in, from your Jellyfin server, with your favourites first. You can also add them to your MDBList favourites.
 
 ## Setting it up
 
 1. **Get an API key.** Sign in at [mdblist.com](https://mdblist.com) and look for the API key in your account's preferences.
 2. **Add the add-on.** In Realfin: Settings > Add-ons > Get More Add-ons > Add from a Link, and type `DanaramaPyjama/mdblist-integration`.
-3. **Turn it on** in Settings > Add-ons, then open its settings and type in your key.
+3. **Turn it on** in Settings > Add-ons, then open its settings and type in your key. It's tested straight away, and **Test your key and see your calls** shows how many you've used and have left today.
 
 Treat the key like a password. It stays in the add-on's settings on your TV, and is only sent to MDBList.
 
@@ -47,6 +48,15 @@ Treat the key like a password. It stays in the add-on's settings on your TV, and
 Both work with any skin, as soon as the add-on is on. You can move or hide the player's button in Settings > Player > Player Builder. A skin with its own player needs a button of its own.
 
 [Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) has one, and adds two more ways in: a button on Details, and OK on an actor in the player's cast row. The cast row also needs Skimpy Pyjamas Extras.
+
+### Paused titles
+
+Open it from **Paused titles** in the add-on's settings, or the **Paused** button at the top of the panel.
+
+- Press OK on a title to play it, mark it as watched or remove its progress.
+- To change several, choose **Select**. OK then selects more, and the buttons on the right change them all. **Select all** is there too.
+- Your calls to MDBList today are at the top right. They cover every app that uses your key. For a count app by app, see Preferences > API on MDBList's website.
+- Other apps may keep their own copy of what you're part-way through, so they can take a while to catch up. With AIOMetadata that's up to 15 minutes.
 
 Comments, ratings and list changes are only sent when you press the button for them.
 

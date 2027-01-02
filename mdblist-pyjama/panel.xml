@@ -42,14 +42,35 @@
         <border size="1.5">edge</border>
       </control>
       <control type="label">
-        <left>120</left>
+        <left>190</left>
         <top>24</top>
-        <width>1000</width>
+        <width>860</width>
         <height>52</height>
         <align>center</align>
         <aligny>center</aligny>
         <font>headline</font>
         <label>$INFO[Addon.Info(title)]</label>
+      </control>
+      <control type="button" id="652">
+        <right>36</right>
+        <top>26</top>
+        <width>auto</width>
+        <height>48</height>
+        <radius>24</radius>
+        <textoffsetx>24</textoffsetx>
+        <font>small</font>
+        <color>fill</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>Paused</label>
+        <visible>String.IsEmpty(Window.Property(rate)) + String.IsEmpty(Window.Property(read))</visible>
+        <onup>noop</onup>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <ondown condition="Integer.IsGreater(Container(670).NumItems,0)">SetFocus(670)</ondown>
+        <ondown condition="!Integer.IsGreater(Container(670).NumItems,0)">SetFocus(640)</ondown>
+        <onclick>RunScript(paused)</onclick>
       </control>
       <control type="label">
         <left>36</left>
@@ -881,7 +902,7 @@
         <content>Addon(comments)</content>
         <itemgap>4</itemgap>
         <scrolltime>180</scrolltime>
-        <onup>noop</onup>
+        <onup>SetFocus(652)</onup>
         <ondown condition="!String.IsEmpty(Addon.Info(typed))">SetFocus(645)</ondown>
         <ondown condition="String.IsEmpty(Addon.Info(typed))">SetFocus(672)</ondown>
         <onleft>noop</onleft>
@@ -1070,7 +1091,7 @@
           <orientation>horizontal</orientation>
           <itemgap>16</itemgap>
           <onup condition="Integer.IsGreater(Container(670).NumItems,0)">SetFocus(670)</onup>
-          <onup condition="!Integer.IsGreater(Container(670).NumItems,0)">noop</onup>
+          <onup condition="!Integer.IsGreater(Container(670).NumItems,0)">SetFocus(652)</onup>
           <ondown>noop</ondown>
           <onleft>noop</onleft>
           <onright>noop</onright>

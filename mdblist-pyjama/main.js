@@ -1,7 +1,8 @@
-// MDBList Integration 3.7
+// MDBList Integration 1.1.1
 // Any skin can open the panel for a title:
 //   from a page or the player: RunScript(mdblist-pyjama.title,$INFO[Page.Id])
 //   from a cast row:          RunScript(mdblist-pyjama.person,$INFO[ListItem.Title]), for someone in what's playing
+//   everything that's paused: RunScript(mdblist-pyjama.paused)
 //   from an older skin's hold-OK menu: RunScript(mdblist-pyjama.menu,$INFO[Page.Id]) and then Back. Not needed now, as the add-on has its own button there
 const API = "https://api.mdblist.com";
 const GUID = /^[0-9a-f]{32}$|^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -41,7 +42,7 @@ app.on("playback", (...args) => {
   nowId = id;
   seenText = {}; seenId = null;                  // you may have finished something
 });
-app.on("setting", () => { caches = {}; seenText = {}; seenId = null; rated = null; app.refresh("comments"); });
+app.on("setting", () => { caches = {}; seenText = {}; seenId = null; rated = null; app.refresh("comments"); if (testedKey !== null && setting("key") !== testedKey) testKey().then(() => { if (setting("key")) app.toast("MDBList: " + app.get("testkey")); }); });      // a new key is tested straight away
 
 // ---------- Jellyfin and MDBList
 const asked = {};                               // several parts of the panel want the same title at once: ask once
@@ -60,9 +61,19 @@ async function fetchItem(id) {
 }
 
 // ---------- MDBList
+// Requests this add-on has made since MDBList's daily count last went back to nothing. "until" is when it next does.
+const AGENT = "MDBListIntegration/1.1.1 (Realfin add-on; https://github.com/DanaramaPyjama/mdblist-integration)";
+let own = { n: 0, until: 0 };
+const ownLoaded = Promise.resolve().then(() => app.storage.get("calls")).then((x) => { if (x && x.until > Date.now()) own = { n: own.n + (Number(x.n) || 0), until: x.until }; }, () => {});
+function keepOwn() { Promise.resolve(app.storage.set("calls", own)).catch(() => {}); }
+function counted(options) {
+  if (Date.now() >= own.until) own = { n: own.until ? 0 : own.n, until: Date.now() + 86400000 };
+  own.n++; ownLoaded.then(keepOwn);
+  return Object.assign({}, options, { headers: Object.assign({ "User-Agent": AGENT }, options && options.headers) });
+}
 async function mdb(path, query, options) {
   const q = Object.assign({}, query, { apikey: setting("key") });
-  const r = await fetch(API + path + "?" + Object.keys(q).map((k) => k + "=" + encodeURIComponent(q[k])).join("&"), options || {});
+  const r = await fetch(API + path + "?" + Object.keys(q).map((k) => k + "=" + encodeURIComponent(q[k])).join("&"), counted(options));
   if (r.status === 404) return null;
   if (r.status === 401) throw new Error("MDBList didn't accept the API key");
   if (r.status === 403) throw new Error(options ? "MDBList won't let this account do that" : "MDBList didn't accept the API key");
@@ -687,7 +698,7 @@ function plain(x) {
 const knownIds = {};
 async function wikidata(query) {
   const q = Object.assign({ format: "json" }, query);
-  const r = await fetch("https://www.wikidata.org/w/api.php?" + Object.keys(q).map((k) => k + "=" + encodeURIComponent(q[k])).join("&"), { headers: { "User-Agent": "MDBListIntegration/3.1 (Realfin add-on)" } });
+  const r = await fetch("https://www.wikidata.org/w/api.php?" + Object.keys(q).map((k) => k + "=" + encodeURIComponent(q[k])).join("&"), { headers: { "User-Agent": "MDBListIntegration/1.1.1 (Realfin add-on)" } });
   if (r.status !== 200) throw new Error("Wikidata answered " + r.status);
   return r.json();
 }
@@ -811,3 +822,193 @@ p.show();
 app.set("art", "");
 showScores([]);
 app.set("ready", "yes");                         // skins show their MDBList buttons when this is set
+
+// ---------- Is the key right, and how many requests are left? MDBList counts them by the day.
+const number = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+function until(seconds) {
+  const m = Math.round((Number(seconds) * 1000 - Date.now()) / 60000);
+  if (!(m > 0) || m > 2880) return "";
+  return "in " + (m < 60 ? m + (m === 1 ? " minute" : " minutes") : Math.round(m / 60) + (Math.round(m / 60) === 1 ? " hour" : " hours"));
+}
+async function account() {
+  const u = await mdb("/user");
+  if (!u || typeof u !== "object" || !(u.username || u.user_id || u.rate_limit || u.api_requests)) throw new Error("MDBList gave an answer this add-on doesn't understand");
+  const limit = Number(u.rate_limit) || Number(u.api_requests) || 0;
+  const left = Math.max(0, u.rate_limit_remaining !== undefined && u.rate_limit_remaining !== null ? Number(u.rate_limit_remaining) : limit - (Number(u.api_requests_count) || 0));
+  await ownLoaded;
+  const reset = Number(u.rate_limit_reset) * 1000; if (reset > Date.now()) { own.until = reset; keepOwn(); }
+  const used = Math.max(0, limit - left), a = { who: clean(u.username || u.name), plan: clean(u.plan), limit, left, used, mine: Math.min(own.n, used || own.n), resets: until(u.rate_limit_reset) };
+  app.set("usage", limit ? number(used) + " of " + number(limit) + " calls used  ·  " + number(left) + " left" + (a.resets ? "  ·  resets " + a.resets : "") : "");
+  return a;
+}
+const usage = () => account().catch(() => app.set("usage", ""));
+let testing = 0, testedKey = null;
+async function testKey() {                         // gives back what it found, or nothing if the key didn't work
+  const mine = ++testing, key = setting("key"), tell = (t) => { if (mine === testing) app.set("testkey", t); };
+  testedKey = key;
+  if (!key) { tell("Type in your key above first."); return null; }
+  tell("Testing…");
+  try {
+    const a = await account();
+    tell("Key works" + (a.limit ? ". " + number(a.left) + " of " + number(a.limit) + " calls left" : ""));
+    return a;
+  } catch (x) { tell(why(x)); return null; }
+}
+// Pressed: the same in a box of its own, as Settings has little room for words
+async function showAccount() {
+  const a = await testKey();
+  if (!a) return app.toast(String(app.get("testkey") || "The key didn't work"));
+  const lines = ["Account: " + (a.who || "unknown") + (a.plan ? " (" + a.plan + ")" : "")];
+  if (a.limit) lines.push("Used: " + number(a.used) + " of " + number(a.limit), "Left: " + number(a.left));
+  if (a.resets) lines.push("Resets " + a.resets);
+  lines.push("This add-on: " + number(a.mine));
+  if (a.limit) lines.push("Your other apps: " + number(Math.max(0, a.used - a.mine)));
+  lines.push("App by app: mdblist.com, Preferences, API");
+  await app.menu("Your key works", lines.map((title) => ({ title })));
+}
+app.on("testkey", showAccount);
+testedKey = setting("key");
+app.set("usage", ""); app.set("testkey", "See if it works, and how many calls you've used.");
+
+// ---------- Everything that's paused on MDBList: mark as watched, or forget where you were
+let pausedRows = [], picked = {}, working = false;
+const ids = (of) => { const i = (of && of.ids) || {}, out = {}; for (const [k, v] of [["imdb", i.imdb || i.imdbid], ["tmdb", i.tmdb || i.tmdbid], ["tvdb", i.tvdb || i.tvdbid], ["trakt", i.trakt || i.traktid]]) if (v) out[k] = v; return out; };
+function pausedRow(x) {
+  const film = x && x.movie, show = x && x.show, ep = (x && x.episode) || {};
+  if (!x || !x.id || !(film || show)) return null;
+  const s = ep.season, e = ep.number !== undefined && ep.number !== null ? ep.number : ep.episode, percent = Math.max(0, Math.min(100, Number(x.progress) || 0)), when = x.paused_at || x.updated_at;
+  const of = film || show, name = clean(of.title) || "No title";
+  return { id: String(x.id), film: !!film, called: name, epName: clean(ep.title), s, e, ids: ids(of), at: when, name: film ? name : name + " S" + s + " E" + e,
+    title: name + (film && of.year ? " (" + of.year + ")" : ""), label2: film ? "Film" : "S" + s + " E" + e + (clean(ep.title) ? "  ·  " + clean(ep.title) : ""), percent, plot: when && !isNaN(new Date(when)) ? ago(when) : "" };
+}
+const chosen = () => pausedRows.filter((r) => picked[r.id]);
+function pausedNote(text) {
+  const n = pausedRows.length, c = chosen().length;
+  app.set("pausedcount", n ? "yes" : "");
+  app.set("pausedall", n && c === n ? "Select none" : "Select all");
+  app.set("pausedstatus", text || (!n ? "Nothing is paused." : n + " paused" + (c ? "  ·  " + c + " selected" : "  ·  Press OK on one for what you can do with it")));
+}
+async function loadPaused() {
+  if (!setting("key")) { pausedRows = []; picked = {}; return pausedNote(NO_KEY); }
+  pausedNote("Asking MDBList…"); usage();
+  try {
+    const d = await mdb("/sync/playback");
+    if (d && !Array.isArray(d)) throw new Error("MDBList gave an answer this add-on doesn't understand");
+    pausedRows = (d || []).map(pausedRow).filter(Boolean).sort((a, b) => (new Date(b.at) - new Date(a.at)) || 0); picked = {};
+    pausedNote();
+  } catch (x) { pausedNote("Couldn't get the list: " + why(x)); }
+  app.refresh("pausedlist");
+}
+app.list("pausedlist", () => pausedRows.map((r) => ({
+  id: r.id, title: r.title, label2: r.label2, meta: Math.round(r.percent) + "%", plot: r.plot, progress: r.percent / 100, badge: picked[r.id] ? "on" : "off",
+  menu: [{ title: "Play", onSelect: () => playPaused(r) }, { title: "Mark as Watched", onSelect: () => change([r], true) }, { title: "Remove Progress", onSelect: () => change([r], false) }, { title: "Select", onSelect: () => tick(r.id) }],
+})), { style: "landscape", onSelect: (it) => pressed(it && it.id) });
+// OK opens a menu. Once something's selected, it selects instead, until nothing is.
+async function pressed(id) {
+  const r = pausedRows.find((x) => x.id === String(id)); if (!r || working) return;
+  if (chosen().length) return tick(r.id);
+  const got = await app.menu(r.name, [{ title: "Play", go: "play" }, { title: "Mark as Watched", go: "watched" }, { title: "Remove Progress", go: "remove" }, { title: "Select", go: "select" }]), go = got && got.go;
+  if (go === "play") return playPaused(r);
+  if (go === "select") return tick(r.id);
+  if (go) return change([r], go === "watched");
+}
+// ---------- Playing one: find it on your server, by the IDs MDBList has for it
+const matches = (it, r) => ["imdb", "tmdb", "tvdb"].some((k) => r.ids[k] && String(provider(it, k) || "").toLowerCase() === String(r.ids[k]).toLowerCase());
+const itemsOf = (got) => (got && got.Items) || [];
+async function onServer(r) {
+  const kind = r.film ? "Movie" : "Series", asked = ["imdb", "tmdb", "tvdb"].filter((k) => r.ids[k]).map((k) => k + "." + r.ids[k]).join(",");
+  const look = async (q) => { try { return itemsOf(await app.jellyfin("/Items", Object.assign({ recursive: true, includeItemTypes: kind, fields: "ProviderIds", limit: 30 }, q))).find((it) => it.Type === kind && matches(it, r)); } catch (_) { return null; } };
+  return (asked && await look({ anyProviderIdEquals: asked })) || await look({ searchTerm: r.called }) || null;      // some servers can't look up an ID, so then by name
+}
+async function episodeOn(show, r) {
+  const get = async (q) => { try { return itemsOf(await app.jellyfin("/Shows/" + show.Id + "/Episodes", q)); } catch (_) { return []; } };
+  const named = (x) => r.epName && plain(x.Name) === plain(r.epName), numbered = (x) => x.ParentIndexNumber === r.s && x.IndexNumber === r.e;
+  const season = await get({ season: r.s }), there = season.find(numbered);
+  if (there && (!r.epName || named(there))) return there;
+  const every = season.some(named) ? season : await get({});      // your server may number its seasons another way: go by the episode's name
+  const same = every.filter(named);
+  return same.length === 1 ? same[0] : there || null;
+}
+async function playPaused(r) {
+  if (working) return;
+  working = true; pausedNote("Finding " + r.name + "…");
+  let text = "";
+  try {
+    const title = await onServer(r);
+    if (!title) throw new Error("your server doesn't have it");
+    const it = r.film ? title : await episodeOn(title, r);
+    if (!it) throw new Error("your server has the show, but not that episode");
+    await app.play(it.Id);
+  } catch (x) { text = "Couldn't play " + r.name + ": " + why(x) + "."; }
+  finally { working = false; }
+  pausedNote(text);
+}
+function tick(id) {
+  if (working || !id) return;
+  if (picked[id]) delete picked[id]; else picked[id] = true;
+  pausedNote(); app.refresh("pausedlist");
+}
+// One request. "gone" means MDBList no longer has it.
+async function tellMdb(path, body) {
+  const r = await fetch(API + path + "?apikey=" + encodeURIComponent(setting("key")), counted(send(body || {})));
+  const stop = (t) => { const x = new Error(t); x.stop = true; throw x; };
+  if (r.status === 401 || r.status === 403) stop("MDBList won't let this key do that");
+  if (r.status === 429) stop("MDBList's request limit has been reached. Try again later");
+  if (r.status === 404) return "gone";
+  if (r.status === 409) return "already";          // watched in the last day
+  if (r.status >= 300) throw new Error("MDBList answered " + r.status);
+  let j = null; try { j = await r.json(); } catch (_) {}
+  if (j && j.error) throw new Error("MDBList: " + j.error);
+  return j && j.deleted === false ? "gone" : "done";
+}
+const forget = (r) => tellMdb("/scrobble/clear", { id: Number(r.id) || r.id });
+async function finishOne(r) {
+  const got = await tellMdb("/sync/playback/" + encodeURIComponent(r.id) + "/watched");
+  if (got === "done") return;
+  if (got === "gone") {                            // it isn't paused any more, or this way isn't there: put it in the history instead
+    if (!Object.keys(r.ids).length) throw new Error("MDBList gave no ID for it");
+    const at = { watched_at: new Date().toISOString() };
+    if (await tellMdb("/sync/watched", r.film ? { movies: [Object.assign({ ids: r.ids }, at)] } : { shows: [{ ids: r.ids, seasons: [{ number: r.s, episodes: [Object.assign({ number: r.e }, at)] }] }] }) === "gone") throw new Error("MDBList doesn't know this title");
+  }
+  await forget(r);
+}
+async function change(rows, watched) {
+  if (working || !rows.length) return;
+  working = true; let done = 0, failed = 0, last = "";
+  try {
+    for (const r of rows) {
+      pausedNote((watched ? "Marking as watched" : "Removing progress") + (rows.length > 1 ? ": " + (done + failed + 1) + " of " + rows.length + "…" : "…"));
+      try { await (watched ? finishOne(r) : forget(r)); done++; pausedRows = pausedRows.filter((x) => x.id !== r.id); delete picked[r.id]; }
+      catch (x) { failed++; last = why(x); if (x && x.stop) break; }
+    }
+  } finally { working = false; }
+  if (done && watched) { seenText = {}; seenId = null; }
+  const what = rows.length === 1 && done ? rows[0].name : done + (done === 1 ? " title" : " titles"), not = rows.length - done;
+  pausedNote((done ? (watched ? "Marked " + what + " as watched" : "Removed the progress for " + what) + ". " : "") + (not ? (done ? not + " not changed: " : "Not changed: ") + last + "." : pausedRows.length ? pausedRows.length + " still paused." : "Nothing else is paused."));
+  app.refresh("pausedlist"); usage();
+}
+async function bulk(watched) {
+  if (working) return;
+  const rows = chosen(), n = rows.length;
+  if (!n) return pausedNote("Nothing is selected. Press OK on a title first.");
+  if (n > 1) {                                     // it can't be undone from here, so check
+    const yes = await app.menu(watched ? "Mark " + n + " titles as watched?" : "Remove the progress for " + n + " titles?", [{ title: watched ? "Mark as Watched" : "Remove Progress", go: "yes" }, { title: "Cancel", go: "" }]);
+    if (!yes || !yes.go) return;
+  }
+  await change(rows, watched);
+}
+app.on("pausedwatched", () => bulk(true));
+app.on("pausedremove", () => bulk(false));
+app.on("pausedselect", () => {
+  if (working) return;
+  const all = chosen().length === pausedRows.length; picked = {};
+  if (!all) pausedRows.forEach((r) => { picked[r.id] = true; });
+  pausedNote(); app.refresh("pausedlist");
+});
+app.on("pausedagain", () => { if (!working) return loadPaused(); });
+// The list is fetched before the page opens, so there's something to select on it.
+app.on("paused", async () => { p.notice("Asking MDBList what's paused…"); if (!working) await loadPaused(); p.notedAt = 0; sub("paused"); app.refresh("comments"); });      // from the panel, or a skin
+const PAGE = "Mark what you left part-way as watched, or remove its progress.";
+app.on("pausedpage", async () => { app.set("pausedpage", "Asking MDBList…"); if (!working) await loadPaused(); app.set("pausedpage", PAGE); sub("paused"); inside = false; });      // from Settings
+app.set("pausedpage", PAGE);
+pausedNote(" ");
