@@ -1,8 +1,8 @@
 // MDBList Integration 3.7
 // Any skin can open the panel for a title:
-//   from a page or the player: RunScript(mdblist.title,$INFO[Page.Id])
-//   from a cast row:          RunScript(mdblist.person,$INFO[ListItem.Title]), for someone in what's playing
-//   from an older skin's hold-OK menu: RunScript(mdblist.menu,$INFO[Page.Id]) and then Back. Not needed now, as the add-on has its own button there
+//   from a page or the player: RunScript(mdblist-pyjama.title,$INFO[Page.Id])
+//   from a cast row:          RunScript(mdblist-pyjama.person,$INFO[ListItem.Title]), for someone in what's playing
+//   from an older skin's hold-OK menu: RunScript(mdblist-pyjama.menu,$INFO[Page.Id]) and then Back. Not needed now, as the add-on has its own button there
 const API = "https://api.mdblist.com";
 const GUID = /^[0-9a-f]{32}$|^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const shown = {};                     // spoilers opened with OK
@@ -223,7 +223,7 @@ async function backdrop(id) {
 }
 
 // The add-on's own pictures. Each is given by name and by full address, because the guide doesn't say which Realfin wants.
-const FILES = "file:///sdcard/Android/data/dev.realjf.tv/files/addons/mdblist/";
+const FILES = "file:///sdcard/Android/data/dev.realjf.tv/files/addons/mdblist-pyjama/";
 function picture(info, file) { app.set(info, file); app.set(info + "file", file ? FILES + file : ""); }
 
 // ---------- Every score MDBList has. For an episode, the row is its show's scores, and the episode's own are top right.

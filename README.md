@@ -61,8 +61,8 @@ The add-on puts its own button in the hold-OK menu, and in Realfin's built-in pl
 ```xml
 <control type="button" id="309">
   <label>MDBList</label>
-  <visible>Page.IsLoaded + !String.IsEmpty(Addon.Info(mdblist.ready))</visible>
-  <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
+  <visible>Page.IsLoaded + !String.IsEmpty(Addon.Info(mdblist-pyjama.ready))</visible>
+  <onclick>RunScript(mdblist-pyjama.title,$INFO[Page.Id])</onclick>
 </control>
 ```
 
@@ -70,8 +70,8 @@ The add-on puts its own button in the hold-OK menu, and in Realfin's built-in pl
 
 ```xml
 <control type="button" id="606">
-  <visible>!String.IsEmpty(Addon.Info(mdblist.ready)) + Player.IsLibraryItem</visible>
-  <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
+  <visible>!String.IsEmpty(Addon.Info(mdblist-pyjama.ready)) + Player.IsLibraryItem</visible>
+  <onclick>RunScript(mdblist-pyjama.title,$INFO[Page.Id])</onclick>
 </control>
 ```
 
@@ -79,4 +79,4 @@ The add-on puts its own button in the hold-OK menu, and in Realfin's built-in pl
 
 ## Credits
 
-Logos belong to their owners and are only used to show where each score comes from. Where the files came from is in [LOGOS.txt](mdblist/LOGOS.txt).
+Logos belong to their owners and are only used to show where each score comes from. Where the files came from is in [LOGOS.txt](mdblist-pyjama/LOGOS.txt).
